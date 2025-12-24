@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shape Runner - 3D Endless Runner</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Three.js Canvas will be inserted here -->
+        
+        <!-- UI Overlay -->
+        <div id="ui-overlay">
+            <div id="score-display">Score: <span id="score">0</span></div>
+            
+            <!-- Debug Overlay -->
+            <div id="debug-overlay">
+                <h3>🔍 Azure Debug</h3>
+                <div class="debug-line">
+                    <span class="debug-label">Status:</span>
+                    <span class="debug-value" id="debug-status">Idle</span>
+                </div>
+                <div class="debug-line">
+                    <span class="debug-label">Heard:</span>
+                    <span class="debug-value" id="debug-heard">--</span>
+                </div>
+                <div class="debug-line">
+                    <span class="debug-label">Accuracy:</span>
+                    <span class="debug-value" id="debug-score">--</span>
+                </div>
+                <div class="debug-line">
+                    <span class="debug-label">Expected:</span>
+                    <span class="debug-value" id="debug-expected">--</span>
+                </div>
+                <div class="debug-line">
+                    <span class="debug-label">Error:</span>
+                    <span class="debug-value error" id="debug-error">None</span>
+                </div>
+            </div>
+            
+            <div id="hearts-display">
+                <span class="heart">❤️</span>
+                <span class="heart">❤️</span>
+                <span class="heart">❤️</span>
+            </div>
+            
+            <div id="shape-display">
+                Current Shape:<br>
+                <span class="shape-name" id="current-shape">CUBE</span>
+            </div>
+            
+            <div id="controls-info">
+                <h3>Voice Controls</h3>
+                <div>🎤 Say the word shown above the wall!</div>
+                <div style="margin-top: 10px; font-size: 12px; color: #888;">
+                    Backup: <span class="key">1</span> Cube 
+                    <span class="key">2</span> Sphere 
+                    <span class="key">3</span> Cone
+                </div>
+            </div>
+            
+            <!-- Voice Status Display -->
+            <div id="voice-status">
+                <div class="target-word" id="target-word">--</div>
+                <div class="audio-visualizer" id="audio-visualizer">
+                    <canvas id="visualizer-canvas" width="200" height="60"></canvas>
+                </div>
+                <div class="instruction">Speak clearly!</div>
+                <div class="accuracy-score" id="accuracy-display"></div>
+            </div>
+            
+            <!-- Container for wall labels -->
+            <div id="wall-labels"></div>
+            
+            <!-- Game Over Screen -->
+            <div id="game-over">
+                <h1>GAME OVER</h1>
+                <div class="final-score">Final Score: <span id="final-score">0</span></div>
+                <div class="level-info">Level: <span id="game-over-level">1</span> - <span id="game-over-level-name">Easy</span></div>
+                <div class="game-over-buttons">
+                    <button id="restart-btn">Play Again</button>
+                    <button id="menu-btn">Main Menu</button>
+                </div>
+            </div>
+            
+            <!-- Pause Screen -->
+            <div id="pause-screen">
+                <h1>⏸️ PAUSED</h1>
+                <p>Press SPACE to continue</p>
+                <div class="current-level-display">Level: <span id="pause-level">1</span> - <span id="pause-level-name">Easy</span></div>
+                <div class="pause-buttons">
+                    <button id="resume-btn">Resume</button>
+                    <button id="quit-btn">Main Menu</button>
+                </div>
+            </div>
+            
+            <!-- Start Screen -->
+            <div id="start-screen">
+                <h1>🏃 SHAPE RUNNER</h1>
+                <p>Transform into the correct shape to pass through walls!</p>
+                <div class="instructions">
+                    <p>🎤 Say the target word clearly to transform</p>
+                    <p>Or use keyboard: <strong>1</strong> Cube, <strong>2</strong> Sphere, <strong>3</strong> Cone</p>
+                </div>
+                
+                <!-- Level Selection -->
+                <div id="level-selection">
+                    <h3>Select Difficulty Level</h3>
+                    <div class="level-buttons">
+                        <button class="level-btn selected" data-level="1">
+                            <span class="level-num">1</span>
+                            <span class="level-name">Easy</span>
+                        </button>
+                        <button class="level-btn" data-level="2">
+                            <span class="level-num">2</span>
+                            <span class="level-name">Moderate</span>
+                        </button>
+                        <button class="level-btn" data-level="3">
+                            <span class="level-num">3</span>
+                            <span class="level-name">Tricky</span>
+                        </button>
+                        <button class="level-btn" data-level="4">
+                            <span class="level-num">4</span>
+                            <span class="level-name">Hard</span>
+                        </button>
+                        <button class="level-btn" data-level="5">
+                            <span class="level-num">5</span>
+                            <span class="level-name">Expert</span>
+                        </button>
+                    </div>
+                    <div id="level-preview">
+                        <span class="preview-label">Sample words:</span>
+                        <span id="preview-words">Apple, Water, Hello...</span>
+                    </div>
+                    <p class="level-hint">👆 Click a level to start!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://aka.ms/csspeech/jsbrowserpackageraw"></script>
+    
+    <!-- Game Modules (load in order) -->
+    <script src="js/config.js"></script>
+    <script src="js/gameState.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/speech.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/walls.js"></script>
+    <script src="js/collision.js"></script>
+    <script src="js/scene.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
